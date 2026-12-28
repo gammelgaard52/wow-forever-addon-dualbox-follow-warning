@@ -1,13 +1,16 @@
 local source = ... or "FollowGuard/FollowGuard.lua"
 local SECRET = {}
 
-local function newClient(position)
-    local client = { members = 0, connected = true, id = "first", name = "Partner", checks = 0 }
+local function newClient(position, savedPartner)
+    local client = { members = 0, connected = true, id = "first", name = "Partner", checks = 0, party = {} }
     local ui = { GetCenter = function() return 500, 300 end }
+    local function partyMember(unit)
+        assert(unit:match("^party[1-4]$"))
+        return client.party[unit] or (unit == "party1" and client) or {}
+    end
     local function readPartner(field)
         return function(unit)
-            assert(unit == "party1")
-            return client[field]
+            return partyMember(unit)[field]
         end
     end
     local function createFrame(kind, name, parent, template)
@@ -52,8 +55,9 @@ local function newClient(position)
     end
     local env = setmetatable({
         CreateFrame = createFrame, UIParent = ui, SlashCmdList = {},
-        FollowGuardPosition = position,
+        FollowGuardPosition = position, FollowGuardPartner = savedPartner,
         type = type, math = math, string = string, pcall = pcall,
+        print = function(message) client.feedback = message end,
         issecretvalue = function(value) return value == SECRET end,
         hasanysecretvalues = function(...)
             for index = 1, select("#", ...) do
@@ -65,13 +69,17 @@ local function newClient(position)
         IsInRaid = function() return client.raid end,
         IsInInstance = function() return client.instance end,
         UnitIsConnected = readPartner("connected"),
-        UnitGUID = readPartner("id"),
+        UnitGUID = function(unit)
+            if unit == "target" then return client.target end
+            return partyMember(unit).id
+        end,
         UnitName = readPartner("name"),
         UnitDistanceSquared = function(unit)
-            assert(unit == "party1")
+            local partner = partyMember(unit)
             client.checks = client.checks + 1
-            if client.blocked then error("Distance unavailable") end
-            return client.distance, client.checked
+            client.sampledUnit = unit
+            if partner.blocked then error("Distance unavailable") end
+            return partner.distance, partner.checked
         end,
         C_Timer = {
             NewTicker = function(interval, callback)
@@ -82,10 +90,11 @@ local function newClient(position)
         },
     }, {
         __index = function(_, name)
-            assert(name == "FollowGuardPosition", "Unapproved global read: " .. name)
+            assert(name == "FollowGuardPosition" or name == "FollowGuardPartner",
+                   "Unapproved global read: " .. name)
         end,
         __newindex = function(table, name, value)
-            assert(name == "FollowGuardPosition" or name == "SLASH_FOLLOWGUARD1",
+            assert(name == "FollowGuardPosition" or name == "FollowGuardPartner" or name == "SLASH_FOLLOWGUARD1",
                    "Unapproved global write: " .. name)
             rawset(table, name, value)
         end,
@@ -202,3 +211,59 @@ assert(warning.shown and warning.color == "red" and warning.message:find("Replac
 client.env.UnitDistanceSquared = false
 client:event("GROUP_ROSTER_UPDATE")
 assert(not client.tick and not warning.shown)
+
+local group = newClient()
+local member = { id = "selected", name = "Selected", connected = true, distance = 20 * 20, checked = true }
+group.members, group.distance, group.checked = 3, 35 * 35, true
+group.party.party2 = member
+group:event("GROUP_ROSTER_UPDATE")
+assert(not group.tick and group.checks == 0)
+local selectMember = group.env.SlashCmdList.FOLLOWGUARD
+group.target = "selected"
+selectMember("watch")
+assert(group.sampledUnit == "party2" and not group.warning.shown)
+assert(group.env.FollowGuardPartner == "selected" and group.feedback:find("Selected", 1, true))
+member.distance = 30 * 30
+group.target = "first"
+group.tick()
+assert(group.sampledUnit == "party2" and group.warning.message:find("Selected", 1, true))
+assert(group.warning.shown and group.warning.color == "red")
+
+for _, target in ipairs({ "outsider", SECRET, false }) do
+    group.target = target or nil
+    selectMember("watch")
+    assert(group.env.FollowGuardPartner == "selected")
+    assert(group.feedback:find("select a party member", 1, true))
+end
+group.party.party2 = nil
+group:event("GROUP_ROSTER_UPDATE")
+local groupChecks = group.checks
+assert(not group.warning.shown and group.env.FollowGuardPartner == "selected")
+group.tick()
+assert(group.checks == groupChecks)
+group.members = 5
+group.party.party4 = member
+group:event("GROUP_ROSTER_UPDATE")
+assert(group.sampledUnit == "party4" and group.warning.shown)
+member.id = SECRET
+group.tick()
+assert(not group.warning.shown)
+member.id = "selected"
+group.tick()
+assert(group.warning.shown)
+
+local resumed = newClient(nil, group.env.FollowGuardPartner)
+resumed.members, resumed.party.party2 = 3, member
+resumed:event("GROUP_ROSTER_UPDATE")
+assert(resumed.sampledUnit == "party2" and resumed.warning.shown)
+resumed.raid = true
+resumed:event("GROUP_ROSTER_UPDATE")
+assert(not resumed.tick and not resumed.warning.shown)
+resumed.members, resumed.raid = 2, false
+resumed:event("GROUP_ROSTER_UPDATE")
+resumed:distanceTo(28, "red")
+assert(resumed.sampledUnit == "party1" and resumed.env.FollowGuardPartner == "selected")
+resumed.members = 3
+resumed:event("GROUP_ROSTER_UPDATE")
+resumed.env.SlashCmdList.FOLLOWGUARD("clear")
+assert(not resumed.env.FollowGuardPartner and not resumed.tick and not resumed.warning.shown)

@@ -36,7 +36,7 @@ class FollowGuardTests(unittest.TestCase):
         self.assertFalse(tokens.intersection(forbidden), tokens.intersection(forbidden))
         toc = SOURCE.with_suffix(".toc").read_text(encoding="utf-8").splitlines()
         self.assertIn("## Interface: 16001", toc)
-        self.assertIn("## SavedVariablesPerCharacter: FollowGuardPosition", toc)
+        self.assertIn("## SavedVariablesPerCharacter: FollowGuardPosition, FollowGuardPartner", toc)
         self.assertEqual([line for line in toc if line and not line.startswith("#")], ["FollowGuard.lua"])
 
 

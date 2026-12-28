@@ -1,12 +1,14 @@
 # FollowGuard
 
-FollowGuard shows a prominent distance warning for your partner in an outdoor two-player party in World of Warcraft: Forever. It runs on character 1 and reads the game's local party data. Character 2 can use the default client.
+FollowGuard shows a prominent distance warning for a partner in an outdoor party in World of Warcraft: Forever. It runs on character 1 and reads the game's local party data. Character 2 can use the default client.
 
 ## Install and use
 
 1. Extract the test ZIP so the TOC is at `_forever_/Interface/AddOns/FollowGuard/FollowGuard.toc`.
 2. Enable FollowGuard for character 1 in the AddOns list and leave it disabled for character 2 if both characters share the installation.
-3. Join an outdoor party of two. FollowGuard checks the distance to `party1` about every 100 ms and shows their name and distance in yards.
+3. Join an outdoor party. In a party of two, FollowGuard automatically watches the other member. In a party of three to five, select the member yourself and type `/followguard watch`. You can change targets afterward. FollowGuard checks the registered member's distance about every 100 ms and shows their name and distance in yards.
+
+The selection is saved per character and resumes when that member rejoins your party. Use `/followguard clear` to remove it. In larger parties, the warning waits until the saved member is present.
 
 | Distance | Warning |
 | --- | --- |
@@ -15,7 +17,7 @@ FollowGuard shows a prominent distance warning for your partner in an outdoor tw
 | 28 yd or more | Red |
 | Below 21 yd on return | Clears the warning |
 
-Red steps down to orange below 27 yd. Orange remains visible until below 21 yd. Solo play, larger groups, raids and instances pause monitoring. A disconnect or unavailable reading clears the current warning, and valid readings resume automatically. The 28 yd threshold uses the documented Follow interaction range. Actual initiation distance on the installed build still needs a live check. [Follow interaction range](https://warcraft.wiki.gg/wiki/CheckInteractDistance)
+Red steps down to orange below 27 yd. Orange remains visible until below 21 yd. Solo play, raids and instances pause monitoring. A disconnect or unavailable reading clears the current warning, and valid readings resume automatically. The 28 yd threshold uses the documented Follow interaction range. Actual initiation distance on the installed build still needs a live check. [Follow interaction range](https://warcraft.wiki.gg/wiki/CheckInteractDistance)
 
 ## Move the warning
 
@@ -27,8 +29,8 @@ The TOC targets WoW Forever 1.60.1, Interface 16001. The installed executable re
 
 | APIs | Use and limits |
 | --- | --- |
-| `GetNumGroupMembers`, `IsInRaid`, `IsInInstance`; `PLAYER_LOGIN`, `PLAYER_ENTERING_WORLD`, `GROUP_ROSTER_UPDATE` | Select outdoor two-player parties and update eligibility. |
-| `UnitDistanceSquared`, `UnitIsConnected`, `UnitGUID`, `UnitName` | Read `party1`. Accept the squared distance only when the game marks it valid. Use the GUID to reset the warning when the partner changes. Distance is unavailable in instances. [Blizzard unit reference](https://raw.githubusercontent.com/Gethe/wow-ui-source/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitDocumentation.lua) · [Distance restrictions](https://warcraft.wiki.gg/wiki/UnitDistanceSquared) |
+| `GetNumGroupMembers`, `IsInRaid`, `IsInInstance`; `PLAYER_LOGIN`, `PLAYER_ENTERING_WORLD`, `GROUP_ROSTER_UPDATE` | Select outdoor parties and update eligibility. |
+| `UnitDistanceSquared`, `UnitIsConnected`, `UnitGUID`, `UnitName` | Read the watched `party1` to `party4` slot. Use the manually selected target's GUID to register a party member and resolve their current slot. Accept only valid, readable data. Distance is unavailable in instances. [Blizzard unit reference](https://raw.githubusercontent.com/Gethe/wow-ui-source/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitDocumentation.lua) · [Distance restrictions](https://warcraft.wiki.gg/wiki/UnitDistanceSquared) |
 | `issecretvalue`, `hasanysecretvalues`, `C_Timer.NewTicker` and `Cancel` | Skip secret data and poll only while the party is eligible. [Secret values](https://wowaddons.gg/forever-api/FrameScript) · [Timer API](https://wowaddons.gg/forever-api/C_Timer) |
 | `CreateFrame`, `UIParent`, frame/texture/font string methods, `SlashCmdList` and per-character saved variables | Display and reposition an unprotected addon-owned frame. Dragging applies only to the preview. [Frame methods](https://wowaddons.gg/forever-api/SimpleFrameAPI) · [Frame dragging restrictions](https://warcraft.wiki.gg/wiki/API_Frame_StartMoving) |
 
@@ -50,5 +52,6 @@ The tests execute the production Lua with mocked Blizzard APIs. CI checks the AP
 2. Keep character 2 stationary and move character 1 away. Verify the name and distance, orange near 24 yd and red at 28 yd. Move back within 21 yd and verify that the warning clears.
 3. Try initiating `/follow` manually just inside and just outside the documented limit. Repeat the distance test after manually starting and interrupting Follow. Verify that the warning still tracks distance.
 4. Open `/followguard`, drag the preview, close it with the same command, and reload the UI. Verify the saved position and then check `/followguard reset`.
+5. Add a third party member. Select character 2 and type `/followguard watch`. Switch targets and reload the UI. Verify the warning still follows character 2, then use `/followguard clear` and verify the larger-party warning stops.
 
 See [CurseForge and release setup](docs/CURSEFORGE.md) for publication and Forever version monitoring.
