@@ -1,0 +1,40 @@
+name: Validate addon
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test release, package and monitor automation
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Verify the reviewed release decision
+        run: python3 scripts/release_policy.py
+      - name: Assess addon version on pull requests
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/version_plan.py --base "$BASE_SHA" --head "$HEAD_SHA"
+      - name: Compare main with the previous revision
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: python3 scripts/version_plan.py --base "$BASE_SHA"
+      - name: Check whether the revision contains an addon
+        id: addon
+        run: |
+          present="$(python3 scripts/validate.py --present)" || exit 1
+          printf 'present=%s\n' "$present" >> "$GITHUB_OUTPUT"
+      - name: Install Lua 5.1
+        if: steps.addon.outputs.present == 'true'
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: Validate source and build the installation ZIP
+        run: python3 scripts/validate.py
