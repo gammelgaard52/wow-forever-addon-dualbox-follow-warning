@@ -1,0 +1,8 @@
+{
+  "base_tag": null,
+  "version": "0.1.0",
+  "bump": "initial",
+  "reason": "First testable FollowGuard package with passive range warnings and a movable preview.",
+  "content_sha256": "4f15ab66a9b5c287df80c13c6002682debacda41a5a28e23850eeb1ece3793cc",
+  "publication_sha256": "6351e8e7e57de36aa801b2d14175c9ca2b24329d8385fb3ff6e983e81b9fbeb3"
+}

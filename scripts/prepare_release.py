@@ -27,7 +27,7 @@ def release_changelog(data, version, notes):
         text = text[:section.start()] + entry + text[section.end():]
     else:
         text = CHANGELOG_TITLE + entry + text[len(CHANGELOG_TITLE):]
-    return text.encode("utf-8")
+    return (text.rstrip("\n") + "\n").encode("utf-8")
 
 
 def write_review(root, outputs):

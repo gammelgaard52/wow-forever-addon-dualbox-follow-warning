@@ -91,6 +91,7 @@ class RepoTest(GitFixture):
         with self.assertRaisesRegex(ValueError, "reviewed release-plan"):
             release_policy.check_policy()
         prepare_release.prepare(apply=True, notes_file=self.notes_path, reason="First review")
+        self.assertTrue((self.root / "CHANGELOG.md").read_bytes().endswith(NOTES.encode() + b"\n"))
         self.commit("Record release decision")
         decision = release_policy.check_policy()
         self.assertIsNone(decision["base_tag"])
