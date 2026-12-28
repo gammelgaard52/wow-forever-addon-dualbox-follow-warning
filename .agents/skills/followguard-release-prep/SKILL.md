@@ -1,11 +1,11 @@
 ---
 name: followguard-release-prep
-description: Klargør FollowGuard lokalt til udgivelse. Gennemgå ændringerne, vælg versionen, skriv udgivelsesnoter, kør tests og byg en valideret ZIP.
+description: Prepare FollowGuard locally for release. Review changes, choose the version, write release notes, run tests, and build a validated ZIP.
 ---
 
-# Lokal klargøring af FollowGuard
+# Local FollowGuard release preparation
 
-1. Læs [reporeglerne](../../../AGENTS.md) og [vejledningen til lokal klargøring](../../../docs/CURSEFORGE.md#prepare-a-release). Arbejd på en separat branch med de gældende release-tags tilgængelige.
-2. Gennemgå ændringer i addon, ZIP og offentlig distribution siden seneste udgivelse. Sammenlign ZIP-filerne ved pakkeændringer, og medtag relevante ændringer til CurseForge-siden, som ejeren har oplyst. Brug patch til kompatible rettelser, minor til kompatible funktioner og major til brydende ændringer, også før 1.0.
-3. Brug den committede TOC-version ved første udgivelse. Behold en allerede klargjort version, hvis den stadig dækker ændringerne. Registrér version, begrundelse, udgivelsesnoter og gennemgået indhold med `scripts/prepare_release.py`.
-4. Kør release-policy, pakketjek og offline-tests på det klargjorte commit. Aflever den validerede ZIP med version og testresultater. Ejeren vælger udgivelseskanal og starter [publiceringen på `main`](../../../docs/CURSEFORGE.md#publish-and-recover).
+1. Work on a dedicated branch with the relevant release tags available. Read the [repository instructions](../../../AGENTS.md) and [local preparation guide](../../../docs/CURSEFORGE.md#prepare-a-release).
+2. Review addon, ZIP, and public distribution changes since the latest release. Compare ZIP bytes for packaging changes and include relevant CurseForge project-page changes supplied by the owner. Use patch for compatible fixes, minor for compatible features, and major for breaking changes, including before 1.0.
+3. Use the committed TOC version for the first release. Keep an already prepared version if it still covers the changes. Use `scripts/prepare_release.py` to record the version, rationale, release notes, and reviewed inputs.
+4. Run the release policy, package validation, and offline tests against the prepared commit. Report the version, validated ZIP, and test results. The owner chooses the release channel and [dispatches publication on `main`](../../../docs/CURSEFORGE.md#publish-and-recover).
