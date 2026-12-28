@@ -12,12 +12,11 @@ The selection is saved per character and resumes when that member rejoins your p
 
 | Distance | Warning |
 | --- | --- |
-| Below 23 yd | No new warning |
-| 23 to below 28 yd | Yellow |
-| 28 yd or more | Red |
-| Below 21 yd on return | Clears the warning |
+| Below 22.0 yd | Hidden |
+| 22.0 to below 30.0 yd | Yellow |
+| 30.0 yd or more | Red |
 
-The red cutoff is 28 yd in both directions. The distance rounds down to one decimal place, so a reading just below 28 yd shows 27.9 yd in yellow. Yellow remains visible until below 21 yd. Solo play, raids and instances pause monitoring. A disconnect or unavailable reading clears the current warning, and valid readings resume automatically. The 28 yd threshold uses the documented Follow interaction range. Actual initiation distance on the installed build still needs a live check. [Follow interaction range](https://warcraft.wiki.gg/wiki/CheckInteractDistance)
+The same cutoffs apply as distance increases and decreases. The displayed distance rounds down to one decimal place, so a reading just below 30.0 yd shows 29.9 yd in yellow. The red cutoff reflects a reported in-game test in which Follow could start at 29.9 yd and failed at 30.0 yd. Solo play, raids and instances pause monitoring. A disconnect or unavailable reading clears the current warning, and valid readings resume automatically.
 
 ## Move the warning
 
@@ -49,8 +48,8 @@ The tests execute the production Lua with mocked Blizzard APIs. CI checks the AP
 ### In-game acceptance
 
 1. With FollowGuard enabled only for character 1, join character 2 in an outdoor party.
-2. Keep character 2 stationary and move character 1 away. Verify the name and distance, yellow at 23 yd and red at 28 yd. Move closer and verify yellow just below 28 yd and a clear display below 21 yd.
-3. Try initiating `/follow` manually just inside and just outside the documented limit. Repeat the distance test after manually starting and interrupting Follow. Verify that the warning still tracks distance.
+2. Keep character 2 stationary and move character 1 away. Verify the name and distance, yellow from 22.0 yd and red from 30.0 yd. Move closer and verify yellow just below 30.0 yd and a clear display below 22.0 yd.
+3. Try initiating `/follow` manually at 29.9 yd and at 30.0 yd. Repeat the distance test after manually starting and interrupting Follow. Verify that the warning still tracks distance.
 4. Open `/followguard`, drag the preview, close it with the same command, and reload the UI. Verify the saved position and then check `/followguard reset`.
 5. Add a third party member. Select character 2 and type `/followguard watch`. Switch targets and reload the UI. Verify the warning still follows character 2, then use `/followguard clear` and verify the larger-party warning stops.
 

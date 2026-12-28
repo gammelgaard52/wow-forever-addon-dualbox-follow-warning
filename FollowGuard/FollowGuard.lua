@@ -1,4 +1,6 @@
-local member, warned, ticker, preview
+local yellowDistance = 22
+local redDistance = 30
+local ticker, preview
 
 local warning = CreateFrame("Frame", nil, UIParent)
 warning:SetSize(400, 52)
@@ -46,7 +48,6 @@ local function showWarning(name, yards, red)
 end
 
 local function clearWarning()
-    member, warned = nil, false
     if not preview then warning:Hide() end
 end
 
@@ -99,15 +100,10 @@ local function sample()
         return
     end
 
-    if id ~= member then member, warned = id, false end
-    warned = distance >= 23 * 23 or (warned and distance >= 21 * 21)
-
-    if not preview then
-        if warned then
-            showWarning(name, math.sqrt(distance), distance >= 28 * 28)
-        else
-            warning:Hide()
-        end
+    if distance < yellowDistance * yellowDistance then
+        clearWarning()
+    elseif not preview then
+        showWarning(name, math.sqrt(distance), distance >= redDistance * redDistance)
     end
 end
 
@@ -150,7 +146,7 @@ SlashCmdList.FOLLOWGUARD = function(command)
         preview = not preview
         warning:EnableMouse(preview)
         if preview then
-            showWarning("Party member", 28, true)
+            showWarning("Party member", redDistance, true)
         else
             savePosition()
             refreshMonitoring()

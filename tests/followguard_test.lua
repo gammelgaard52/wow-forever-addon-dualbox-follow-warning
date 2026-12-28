@@ -140,22 +140,23 @@ assert(client.warning.fontHeight == 16)
 assert(not client.tick and client.checks == 0)
 client.members = 2
 client:event("GROUP_ROSTER_UPDATE")
-client:distanceTo(22.99)
+client:distanceTo(21.99)
 client.surname = "Wayfarer"
-client:distanceTo(23, "yellow", "Partner Wayfarer")
+client:distanceTo(22, "yellow", "Partner Wayfarer")
 client.surname = SECRET
 client:distanceTo(22.5, "yellow")
 client.surname = ""
-client:distanceTo(27.99, "yellow", nil, 27.9)
+client:distanceTo(29.9, "yellow")
+client:distanceTo(29.99, "yellow", nil, 29.9)
 client.surname = nil
-client:distanceTo(28, "red")
-client:distanceTo(28.1, "red")
-client:distanceTo(28, "red")
-client:distanceTo(27.99, "yellow", nil, 27.9)
-client:distanceTo(27.5, "yellow")
-client:distanceTo(21, "yellow")
-client:distanceTo(20.99)
-client:distanceTo(22)
+client:distanceTo(30, "red")
+client:distanceTo(30.1, "red")
+client:distanceTo(30, "red")
+client:distanceTo(29.99, "yellow", nil, 29.9)
+client:distanceTo(29.9, "yellow")
+client:distanceTo(28, "yellow")
+client:distanceTo(22, "yellow")
+client:distanceTo(21.99)
 
 client:distanceTo(30, "red")
 client.members = 3
@@ -179,13 +180,13 @@ assert(not client.warning.shown and client.checks == checks)
 client.connected = true
 client:distanceTo(30, "red")
 client.id, client.name = "replacement", "Replacement"
-client:distanceTo(22)
-client:distanceTo(28, "red")
+client:distanceTo(21.99)
+client:distanceTo(30, "red")
 client.id = SECRET
 client.tick()
 assert(not client.warning.shown)
 client.id = "replacement"
-client:distanceTo(28, "red")
+client:distanceTo(30, "red")
 
 for _, result in ipairs({
     { checked = false, distance = 810 },
@@ -202,7 +203,7 @@ for _, result in ipairs({
     client.tick()
     assert(not client.warning.shown)
     client.blocked = false
-    client:distanceTo(28, "red")
+    client:distanceTo(30, "red")
 end
 
 local command = client.env.SlashCmdList.FOLLOWGUARD
@@ -210,7 +211,7 @@ local warning = client.warning
 warning.scripts.OnDragStart()
 assert(not warning.moving and not warning.mouse)
 command("")
-assert(warning.mouse and warning.shown and warning.message:find("Party member", 1, true))
+assert(warning.mouse and warning.shown and warning.message == "FollowGuard: Party member  -  30.0 yd")
 client.distance = 20 * 20
 client.tick()
 assert(warning.shown and warning.message:find("Party member", 1, true))
@@ -292,7 +293,7 @@ resumed:event("GROUP_ROSTER_UPDATE")
 assert(not resumed.tick and not resumed.warning.shown)
 resumed.members, resumed.raid = 2, false
 resumed:event("GROUP_ROSTER_UPDATE")
-resumed:distanceTo(28, "red")
+resumed:distanceTo(30, "red")
 assert(resumed.sampledUnit == "party1" and resumed.env.FollowGuardPartner == "selected")
 resumed.members = 3
 resumed:event("GROUP_ROSTER_UPDATE")
