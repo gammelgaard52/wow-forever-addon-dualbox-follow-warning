@@ -43,7 +43,7 @@ Once the reviewed preparation is on `main`, the owner opens **Actions → Releas
 
 The workflow builds the ZIP from the dispatched commit and checks the reviewed version, catalog entry and existing tag and release state. It creates the tag and GitHub release, compares the downloaded GitHub asset with the validated ZIP, and submits the same bytes and filename to CurseForge.
 
-For a partial failure, inspect the run and its commit, the GitHub tag and release asset, and the CurseForge project's file list. Record which steps completed. Obtain owner approval for the specific recovery before making any changes. Preserve existing published bytes. An uncertain upload response can already represent a submitted file.
+For a partial failure, inspect the run and its commit, the GitHub tag and release asset, and the CurseForge project's file list. Compare the published asset with a ZIP rebuilt from the approved commit and record which steps completed. Obtain owner approval for the specific recovery before making any changes. Preserve existing published bytes. An uncertain upload response can already represent a submitted file.
 
 ## Forever catalog monitoring
 
