@@ -6,9 +6,9 @@ FollowGuard shows a prominent distance warning for a partner in an outdoor party
 
 1. Extract the test ZIP so the TOC is at `_forever_/Interface/AddOns/FollowGuard/FollowGuard.toc`.
 2. Enable FollowGuard for character 1 in the AddOns list and leave it disabled for character 2 if both characters share the installation.
-3. Join an outdoor party. In a party of two, FollowGuard automatically watches the other member. In a party of three to five, select the member yourself and type `/followguard watch`. You can change targets afterward. FollowGuard checks the registered member's distance about every 100 ms and shows their name and distance in yards.
+3. Join an outdoor party. In a party of two, FollowGuard automatically watches the other member. In a party of three to five, select your partner as your target and type **`/followguard watch`** exactly as shown. The addon reads the name from your current target. You can change targets afterward.
 
-The selection is saved per character and resumes when that member rejoins your party. Use `/followguard clear` to remove it. In larger parties, the warning waits until the saved member is present.
+The selection is saved per character and resumes when that member rejoins your party. Use `/followguard clear` to remove it. In larger parties, the warning waits until the saved member is present. FollowGuard checks their distance about every 100 ms and displays their name and distance in yards. Type `/followguard help` in game to see the available commands.
 
 | Distance | Warning |
 | --- | --- |

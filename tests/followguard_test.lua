@@ -2,7 +2,7 @@ local source = ... or "FollowGuard/FollowGuard.lua"
 local SECRET = {}
 
 local function newClient(position, savedPartner)
-    local client = { members = 0, connected = true, id = "first", name = "Partner", checks = 0, party = {} }
+    local client = { members = 0, connected = true, id = "first", name = "Partner", checks = 0, party = {}, messages = {} }
     local ui = { GetCenter = function() return 500, 300 end }
     local function partyMember(unit)
         assert(unit:match("^party[1-4]$"))
@@ -57,7 +57,7 @@ local function newClient(position, savedPartner)
         CreateFrame = createFrame, UIParent = ui, SlashCmdList = {},
         FollowGuardPosition = position, FollowGuardPartner = savedPartner,
         type = type, math = math, string = string, pcall = pcall,
-        print = function(message) client.feedback = message end,
+        print = function(message) client.messages[#client.messages + 1] = message end,
         issecretvalue = function(value) return value == SECRET end,
         hasanysecretvalues = function(...)
             for index = 1, select("#", ...) do
@@ -219,10 +219,18 @@ group.party.party2 = member
 group:event("GROUP_ROSTER_UPDATE")
 assert(not group.tick and group.checks == 0)
 local selectMember = group.env.SlashCmdList.FOLLOWGUARD
+selectMember("help")
+local help = table.concat(group.messages, "\n")
+assert(help:find("/followguard watch", 1, true) and help:find("without a player name", 1, true))
+assert(help:find("/followguard clear", 1, true) and help:find("/followguard reset", 1, true))
+assert(not group.warning.shown and not group.env.FollowGuardPartner)
 group.target = "selected"
+group.messages = {}
+selectMember("watch Selected")
+assert(table.concat(group.messages, "\n") == help and not group.env.FollowGuardPartner)
 selectMember("watch")
 assert(group.sampledUnit == "party2" and not group.warning.shown)
-assert(group.env.FollowGuardPartner == "selected" and group.feedback:find("Selected", 1, true))
+assert(group.env.FollowGuardPartner == "selected" and group.messages[#group.messages]:find("Selected", 1, true))
 member.distance = 30 * 30
 group.target = "first"
 group.tick()
@@ -233,7 +241,7 @@ for _, target in ipairs({ "outsider", SECRET, false }) do
     group.target = target or nil
     selectMember("watch")
     assert(group.env.FollowGuardPartner == "selected")
-    assert(group.feedback:find("select a party member", 1, true))
+    assert(group.messages[#group.messages]:find("select a party member", 1, true))
 end
 group.party.party2 = nil
 group:event("GROUP_ROSTER_UPDATE")

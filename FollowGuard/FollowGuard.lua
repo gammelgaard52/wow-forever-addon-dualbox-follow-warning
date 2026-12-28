@@ -154,6 +154,12 @@ SlashCmdList.FOLLOWGUARD = function(command)
             savePosition()
             refreshMonitoring()
         end
+    else
+        print("FollowGuard watches automatically in a party of two. Choose a partner in parties of 3-5.")
+        print("/followguard watch - Select a party member, then type this exact command without a player name.")
+        print("/followguard clear - Forget the saved party member.")
+        print("/followguard - Toggle the movable warning preview.")
+        print("/followguard reset - Reset the warning position.")
     end
 end
 
