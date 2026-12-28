@@ -11,7 +11,8 @@ warning:RegisterForDrag("LeftButton")
 warning:Hide()
 
 local text = warning:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
-text:SetFontHeight(text:GetFontHeight(false) * 0.8)
+local font, fontHeight = text:GetFont()
+if font then text:SetFont(font, fontHeight, "THICKOUTLINE") end
 text:SetPoint("CENTER")
 
 local function restorePosition()
@@ -43,7 +44,7 @@ warning:SetScript("OnDragStop", savePosition)
 local function showWarning(name, yards, red)
     local shownYards = math.floor(yards * 10) / 10
     text:SetText(string.format("FollowGuard: %s  -  %.1f yd", name, shownYards))
-    text:SetTextColor(1, red and 0.22 or 1, red and 0.22 or 0)
+    text:SetTextColor(1, red and 0.22 or 0.84, red and 0.22 or 0.08)
     warning:Show()
 end
 

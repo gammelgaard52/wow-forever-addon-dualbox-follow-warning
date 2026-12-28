@@ -1,6 +1,6 @@
 # FollowGuard
 
-FollowGuard shows a text-only distance warning for a partner in an outdoor party in World of Warcraft: Forever. It runs on character 1 and reads the game's local party data. Character 2 can use the default client.
+FollowGuard shows an outlined text warning for a partner in an outdoor party in World of Warcraft: Forever. It runs on character 1 and reads the game's local party data. Character 2 can use the default client.
 
 ## Install and use
 
@@ -13,7 +13,7 @@ The selection is saved per character and resumes when that member rejoins your p
 | Distance | Warning |
 | --- | --- |
 | Below 22.0 yd | Hidden |
-| 22.0 to below 30.0 yd | Yellow |
+| 22.0 to below 30.0 yd | Golden yellow |
 | 30.0 yd or more | Red |
 
 The same cutoffs apply as distance increases and decreases. The displayed distance rounds down to one decimal place, so a reading just below 30.0 yd shows 29.9 yd in yellow. The red cutoff reflects a reported in-game test in which Follow could start at 29.9 yd and failed at 30.0 yd. Solo play, raids and instances pause monitoring. A disconnect or unavailable reading clears the current warning, and valid readings resume automatically.

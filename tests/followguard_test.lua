@@ -43,11 +43,13 @@ local function newClient(position, savedPartner)
         function frame:GetCenter() return 500 + self.x, 300 + self.y end
         function frame:CreateFontString()
             return {
-                GetFontHeight = function(_, calculated)
-                    assert(calculated == false)
-                    return 20
+                GetFont = function()
+                    return "TestFont", 20
                 end,
-                SetFontHeight = function(_, height) self.fontHeight = height end,
+                SetFont = function(_, font, height, flags)
+                    assert(font == "TestFont")
+                    self.fontHeight, self.fontFlags = height, flags
+                end,
                 SetPoint = function() end,
                 SetText = function(_, value) self.message = value end,
                 SetTextColor = function(_, red, green, blue)
@@ -55,7 +57,7 @@ local function newClient(position, savedPartner)
                     if green == 0.22 and blue == 0.22 then
                         self.color = "red"
                     else
-                        assert(green == 1 and blue == 0)
+                        assert(green == 0.84 and blue == 0.08)
                         self.color = "yellow"
                     end
                 end,
@@ -136,7 +138,7 @@ local function newClient(position, savedPartner)
 end
 
 local client = newClient()
-assert(client.warning.fontHeight == 16)
+assert(client.warning.fontHeight == 20 and client.warning.fontFlags == "THICKOUTLINE")
 assert(not client.tick and client.checks == 0)
 client.members = 2
 client:event("GROUP_ROSTER_UPDATE")
