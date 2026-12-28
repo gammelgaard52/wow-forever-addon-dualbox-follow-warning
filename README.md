@@ -1,6 +1,6 @@
 # FollowGuard
 
-<img src="assets/logo.png" alt="FollowGuard shield logo" width="224">
+<img src="assets/logo-v1.png" alt="FollowGuard shield logo" width="224">
 
 FollowGuard shows an outlined text warning for a partner in an outdoor party in World of Warcraft: Forever. It runs on character 1 and reads the game's local party data. Character 2 can use the default client.
 
