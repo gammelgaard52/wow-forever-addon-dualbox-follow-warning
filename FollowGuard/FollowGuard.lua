@@ -65,6 +65,15 @@ local function findPartyMember(id, size)
     end
 end
 
+local function displayName(unit)
+    local firstName, surname = UnitName(unit)
+    if issecretvalue(firstName) or not firstName or firstName == "" then return end
+    if not issecretvalue(surname) and surname and surname ~= "" then
+        return firstName .. Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR .. surname
+    end
+    return firstName
+end
+
 local function sample()
     local size = partySize()
     local partner = size and (size == 2 and "party1" or findPartyMember(FollowGuardPartner, size))
@@ -77,8 +86,8 @@ local function sample()
         clearWarning()
         return
     end
-    local id, name = UnitGUID(partner), UnitName(partner)
-    if hasanysecretvalues(id, name) or not id or not name then
+    local id, name = UnitGUID(partner), displayName(partner)
+    if issecretvalue(id) or not id or not name then
         clearWarning()
         return
     end
@@ -131,8 +140,7 @@ SlashCmdList.FOLLOWGUARD = function(command)
             return
         end
         FollowGuardPartner = id
-        local name = UnitName(unit)
-        if issecretvalue(name) then name = nil end
+        local name = displayName(unit)
         print("FollowGuard: watching " .. (name or "the selected party member") .. " in larger parties.")
         refreshMonitoring()
     elseif command == "clear" then

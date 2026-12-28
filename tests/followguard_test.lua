@@ -66,6 +66,7 @@ local function newClient(position, savedPartner)
     local env = setmetatable({
         CreateFrame = createFrame, UIParent = ui, SlashCmdList = {},
         FollowGuardPosition = position, FollowGuardPartner = savedPartner,
+        Constants = { CharacterNameSeparatorConsts = { CHARACTERNAME_SURNAME_SEPARATOR = " " } },
         type = type, math = math, string = string, pcall = pcall,
         print = function(message) client.messages[#client.messages + 1] = message end,
         issecretvalue = function(value) return value == SECRET end,
@@ -83,7 +84,10 @@ local function newClient(position, savedPartner)
             if unit == "target" then return client.target end
             return partyMember(unit).id
         end,
-        UnitName = readPartner("name"),
+        UnitName = function(unit)
+            local partner = partyMember(unit)
+            return partner.name, partner.surname
+        end,
         UnitDistanceSquared = function(unit)
             local partner = partyMember(unit)
             client.checks = client.checks + 1
@@ -116,12 +120,12 @@ local function newClient(position, savedPartner)
         assert(self.events.events[event])
         self.events.scripts.OnEvent(self.events, event)
     end
-    function client:distanceTo(yards, color)
+    function client:distanceTo(yards, color, expectedName)
         self.distance, self.checked = yards * yards, true
         self.tick()
         if color then
             assert(self.warning.shown and self.warning.color == color, "Expected " .. color .. " at " .. yards)
-            assert(self.warning.message == string.format("FollowGuard: %s  -  %.1f yd", self.name, yards))
+            assert(self.warning.message == string.format("FollowGuard: %s  -  %.1f yd", expectedName or self.name, yards))
         else
             assert(not self.warning.shown, "Unexpected warning at " .. yards)
         end
@@ -136,9 +140,13 @@ assert(not client.tick and client.checks == 0)
 client.members = 2
 client:event("GROUP_ROSTER_UPDATE")
 client:distanceTo(22.99)
-client:distanceTo(23, "yellow")
+client.surname = "Wayfarer"
+client:distanceTo(23, "yellow", "Partner Wayfarer")
+client.surname = SECRET
 client:distanceTo(22.5, "yellow")
+client.surname = ""
 client:distanceTo(27.99, "yellow")
+client.surname = nil
 client:distanceTo(28, "red")
 client:distanceTo(27.5, "red")
 client:distanceTo(26.9, "yellow")
@@ -224,7 +232,8 @@ client:event("GROUP_ROSTER_UPDATE")
 assert(not client.tick and not warning.shown)
 
 local group = newClient()
-local member = { id = "selected", name = "Selected", connected = true, distance = 20 * 20, checked = true }
+local member = { id = "selected", name = "Selected", surname = "Clearwater", connected = true,
+                 distance = 20 * 20, checked = true }
 group.members, group.distance, group.checked = 3, 35 * 35, true
 group.party.party2 = member
 group:event("GROUP_ROSTER_UPDATE")
@@ -241,11 +250,11 @@ selectMember("watch Selected")
 assert(table.concat(group.messages, "\n") == help and not group.env.FollowGuardPartner)
 selectMember("watch")
 assert(group.sampledUnit == "party2" and not group.warning.shown)
-assert(group.env.FollowGuardPartner == "selected" and group.messages[#group.messages]:find("Selected", 1, true))
+assert(group.env.FollowGuardPartner == "selected" and group.messages[#group.messages]:find("Selected Clearwater", 1, true))
 member.distance = 30 * 30
 group.target = "first"
 group.tick()
-assert(group.sampledUnit == "party2" and group.warning.message:find("Selected", 1, true))
+assert(group.sampledUnit == "party2" and group.warning.message:find("Selected Clearwater", 1, true))
 assert(group.warning.shown and group.warning.color == "red")
 
 for _, target in ipairs({ "outsider", SECRET, false }) do

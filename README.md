@@ -8,7 +8,7 @@ FollowGuard shows a text-only distance warning for a partner in an outdoor party
 2. Enable FollowGuard for character 1 in the AddOns list and leave it disabled for character 2 if both characters share the installation.
 3. Join an outdoor party. In a party of two, FollowGuard automatically watches the other member. In a party of three to five, select your partner as your target and type **`/followguard watch`** exactly as shown. The addon reads the name from your current target. You can change targets afterward.
 
-The selection is saved per character and resumes when that member rejoins your party. Use `/followguard clear` to remove it. In larger parties, the warning waits until the saved member is present. FollowGuard checks their distance about every 100 ms and displays their name and distance in yards. Type `/followguard help` in game to see the available commands.
+The selection is saved per character and resumes when that member rejoins your party. Use `/followguard clear` to remove it. In larger parties, the warning waits until the saved member is present. FollowGuard checks their distance about every 100 ms and displays their first name, surname and distance in yards. Type `/followguard help` in game to see the available commands.
 
 | Distance | Warning |
 | --- | --- |
@@ -30,7 +30,7 @@ The TOC targets WoW Forever 1.60.1, Interface 16001. The installed executable re
 | APIs | Use and limits |
 | --- | --- |
 | `GetNumGroupMembers`, `IsInRaid`, `IsInInstance`; `PLAYER_LOGIN`, `PLAYER_ENTERING_WORLD`, `GROUP_ROSTER_UPDATE` | Select outdoor parties and update eligibility. |
-| `UnitDistanceSquared`, `UnitIsConnected`, `UnitGUID`, `UnitName` | Read the watched `party1` to `party4` slot. Use the manually selected target's GUID to register a party member and resolve their current slot. Accept only valid, readable data. Distance is unavailable in instances. [Blizzard unit reference](https://raw.githubusercontent.com/Gethe/wow-ui-source/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitDocumentation.lua) · [Distance restrictions](https://warcraft.wiki.gg/wiki/UnitDistanceSquared) |
+| `UnitDistanceSquared`, `UnitIsConnected`, `UnitGUID`, `UnitName` and the Forever surname separator | Read the watched `party1` to `party4` slot. Use the GUID to resolve the registered member's current slot and join both readable name parts for display. Distance is unavailable in instances. [Blizzard unit reference](https://raw.githubusercontent.com/Gethe/wow-ui-source/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitDocumentation.lua) · [Forever name format](https://raw.githubusercontent.com/Gethe/wow-ui-source/forever/Interface/AddOns/Blizzard_FrameXMLUtil/Camelot/NameUtil.lua) · [Distance restrictions](https://warcraft.wiki.gg/wiki/UnitDistanceSquared) |
 | `issecretvalue`, `hasanysecretvalues`, `C_Timer.NewTicker` and `Cancel` | Skip secret data and poll only while the party is eligible. [Secret values](https://wowaddons.gg/forever-api/FrameScript) · [Timer API](https://wowaddons.gg/forever-api/C_Timer) |
 | `CreateFrame`, `UIParent`, frame and font string methods, `SlashCmdList` and per-character saved variables | Display and reposition an unprotected addon-owned frame. Dragging applies only to the preview. [Frame methods](https://wowaddons.gg/forever-api/SimpleFrameAPI) · [Font string methods](https://wowaddons.gg/forever-api/SimpleFontStringAPI) · [Frame dragging restrictions](https://warcraft.wiki.gg/wiki/API_Frame_StartMoving) |
 
