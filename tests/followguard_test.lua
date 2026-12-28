@@ -120,12 +120,13 @@ local function newClient(position, savedPartner)
         assert(self.events.events[event])
         self.events.scripts.OnEvent(self.events, event)
     end
-    function client:distanceTo(yards, color, expectedName)
+    function client:distanceTo(yards, color, expectedName, shownYards)
         self.distance, self.checked = yards * yards, true
         self.tick()
         if color then
             assert(self.warning.shown and self.warning.color == color, "Expected " .. color .. " at " .. yards)
-            assert(self.warning.message == string.format("FollowGuard: %s  -  %.1f yd", expectedName or self.name, yards))
+            assert(self.warning.message == string.format("FollowGuard: %s  -  %.1f yd",
+                                                         expectedName or self.name, shownYards or yards))
         else
             assert(not self.warning.shown, "Unexpected warning at " .. yards)
         end
@@ -145,11 +146,13 @@ client:distanceTo(23, "yellow", "Partner Wayfarer")
 client.surname = SECRET
 client:distanceTo(22.5, "yellow")
 client.surname = ""
-client:distanceTo(27.99, "yellow")
+client:distanceTo(27.99, "yellow", nil, 27.9)
 client.surname = nil
 client:distanceTo(28, "red")
-client:distanceTo(27.5, "red")
-client:distanceTo(26.9, "yellow")
+client:distanceTo(28.1, "red")
+client:distanceTo(28, "red")
+client:distanceTo(27.99, "yellow", nil, 27.9)
+client:distanceTo(27.5, "yellow")
 client:distanceTo(21, "yellow")
 client:distanceTo(20.99)
 client:distanceTo(22)

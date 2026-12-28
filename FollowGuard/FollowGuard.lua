@@ -1,4 +1,4 @@
-local member, level, ticker, preview
+local member, warned, ticker, preview
 
 local warning = CreateFrame("Frame", nil, UIParent)
 warning:SetSize(400, 52)
@@ -39,13 +39,14 @@ end)
 warning:SetScript("OnDragStop", savePosition)
 
 local function showWarning(name, yards, red)
-    text:SetText(string.format("FollowGuard: %s  -  %.1f yd", name, yards))
+    local shownYards = math.floor(yards * 10) / 10
+    text:SetText(string.format("FollowGuard: %s  -  %.1f yd", name, shownYards))
     text:SetTextColor(1, red and 0.22 or 1, red and 0.22 or 0)
     warning:Show()
 end
 
 local function clearWarning()
-    member, level = nil, 0
+    member, warned = nil, false
     if not preview then warning:Hide() end
 end
 
@@ -98,18 +99,12 @@ local function sample()
         return
     end
 
-    if id ~= member then member, level = id, 0 end
-    if distance >= 28 * 28 or (level == 2 and distance >= 27 * 27) then
-        level = 2
-    elseif distance >= 23 * 23 or (level > 0 and distance >= 21 * 21) then
-        level = 1
-    else
-        level = 0
-    end
+    if id ~= member then member, warned = id, false end
+    warned = distance >= 23 * 23 or (warned and distance >= 21 * 21)
 
     if not preview then
-        if level > 0 then
-            showWarning(name, math.sqrt(distance), level == 2)
+        if warned then
+            showWarning(name, math.sqrt(distance), distance >= 28 * 28)
         else
             warning:Hide()
         end
