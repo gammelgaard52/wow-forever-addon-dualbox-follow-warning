@@ -106,8 +106,8 @@ tag for later versions. The script previews changes by default. See the
 
 ## Forever version monitoring
 
-Once enabled, **Monitor Forever versions** checks CurseForge's configured
-Forever category every six hours. A newer, untracked game version triggers tests,
+**Monitor Forever versions** checks CurseForge's configured Forever category
+every six hours on `main`. A newer, untracked game version triggers tests,
 a rebuild of the existing addon version and a compatibility-review issue with the
 result. The ZIP is a temporary Actions artifact for compatibility review.
 
