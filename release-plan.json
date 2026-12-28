@@ -1,0 +1,8 @@
+{
+  "base_tag": null,
+  "version": "0.1.0",
+  "bump": "initial",
+  "reason": "First testable FollowGuard package with outlined full-size range warnings at the measured Follow limit.",
+  "content_sha256": "b0a5d0f13dca643204fd95ff20e2e46dee636b620cfdda4d74cb511233b39c5d",
+  "publication_sha256": "8605428f9fbce3b6dbd271190467a4c9bcbc7671d35d7b8960386a48e225c7ab"
+}
