@@ -13,7 +13,6 @@ Set these when the project's CurseForge access and Forever client compatibility 
 | Variable | `CURSEFORGE_GAME_VERSION_ID` | Verified Forever game-version ID |
 | Variable | `CURSEFORGE_GAME_VERSION_NAME` | Exact verified name of that catalog entry |
 | Variable | `CURSEFORGE_GAME_VERSION_TYPE_ID` | Game-version type ID for that entry |
-| Variable | `FOREVER_MONITOR_ENABLED` | Set to `true` when ready to start monitoring |
 
 Use the repository's **Settings → Secrets and variables → Actions**. The configured game-version ID, name and type must identify the same catalog entry. Give the author token access to the intended CurseForge project before the first release. A successful catalog read verifies the game-version entry and the token's ability to read the catalog. Project upload permission is exercised by the approved release.
 
@@ -47,6 +46,6 @@ For a partial failure, inspect the run and its commit, the GitHub tag and releas
 
 ## Forever catalog monitoring
 
-The monitor runs every six hours after activation and is also available for manual dispatch on `main`. It waits for the addon and catalog settings. For a newer Forever version of the configured type, it rebuilds the existing addon and retains the ZIP as a workflow artifact if the rebuild succeeds. Scheduled runs can open one compatibility issue per observed version. Manual runs require `notify` for issue creation. Open and closed issues both count for deduplication.
+The monitor runs every six hours on `main` and can also be started manually on that branch. It checks the catalog once the addon and catalog settings are available. For a newer Forever version of the configured type, it rebuilds the existing addon and retains the ZIP as a workflow artifact if the rebuild succeeds. Scheduled runs can open one compatibility issue per observed version. Manual runs require `notify` for issue creation. Open and closed issues both count for deduplication.
 
 A catalog observation starts a compatibility review. Check the actual client build, Interface and addon behavior before updating the catalog baseline. The monitor uses the existing addon version and performs only builds and compatibility reporting.
