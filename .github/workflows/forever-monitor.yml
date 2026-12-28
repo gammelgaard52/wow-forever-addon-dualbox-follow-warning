@@ -15,10 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   detect:
-    if: >-
-      github.ref == 'refs/heads/main' &&
-      github.repository == 'gammelgaard52/wow-forever-addon-dualbox-follow-warning' &&
-      vars.FOREVER_MONITOR_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && github.repository == 'gammelgaard52/wow-forever-addon-dualbox-follow-warning'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
