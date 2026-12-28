@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: FollowGuard
+## Notes: Warns when your party partner is nearing follow range.
+## Version: 0.1.0
+## SavedVariablesPerCharacter: FollowGuardPosition
+
+FollowGuard.lua

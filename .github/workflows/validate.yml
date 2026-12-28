@@ -13,8 +13,6 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Test release, package and monitor automation
-        run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Verify the reviewed release decision
         run: python3 scripts/release_policy.py
       - name: Assess addon version on pull requests
@@ -36,5 +34,14 @@ jobs:
       - name: Install Lua 5.1
         if: steps.addon.outputs.present == 'true'
         run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: Test addon behavior, API usage and release automation
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Validate source and build the installation ZIP
         run: python3 scripts/validate.py
+      - uses: actions/upload-artifact@v4
+        if: steps.addon.outputs.present == 'true'
+        with:
+          name: followguard-test-package
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
