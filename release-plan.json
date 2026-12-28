@@ -2,7 +2,7 @@
   "base_tag": null,
   "version": "0.1.0",
   "bump": "initial",
-  "reason": "First testable FollowGuard package with text-only full-name warnings, a five-yard yellow warning margin and the same red cutoff in both directions.",
-  "content_sha256": "4ff0d5461de40766378507aa5574769dad3dfa34f0d2f959cc0d075560a239a0",
-  "publication_sha256": "424aecf049d0bc5067dfda0710726b76d50ea85fd38ddc7b58d478e31e7799ce"
+  "reason": "First testable FollowGuard package with exact thresholds at 22 and 30 yards based on the reported in-game Follow range.",
+  "content_sha256": "3d73cd83b7f8dcc0390a40e01f3ee0f7982721685d37c9c86ddacfda785f2ec8",
+  "publication_sha256": "a6c02c9501b86e9c301d58bb0b8c7686b6021f8d554dea7a530f4b944e2fca59"
 }
