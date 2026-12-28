@@ -71,47 +71,58 @@ position live in the character's SavedVariables under `WTF`.
 
 ## Development
 
-Run local validation from the repository root with these commands.
+Run `python scripts/validate.py` and
+`python -m unittest discover -s tests -p "test_*.py"`.
+See [release notes](CHANGELOG.md), [validation](docs/VALIDATION.md) and
+[repository instructions](AGENTS.md). CI tests the Lua logic and installation ZIP.
+Use the [in-game acceptance steps](docs/VALIDATION.md#in-game-acceptance) to
+verify live distance readings and the warning display.
 
-```text
-python -m unittest discover -s tests -p "test_*.py"
-python scripts/release_policy.py
-python scripts/validate.py
-```
-
-See [release notes](CHANGELOG.md), [validation](docs/VALIDATION.md), and
-[repository instructions](AGENTS.md). CI runs the production Lua against mocked
-Blizzard APIs and checks the API boundary, TOC, release policy, and ZIP contents.
-The [in-game acceptance steps](docs/VALIDATION.md#in-game-acceptance) cover the
-live distance readings and warning display.
-
-**Validate addon** runs on pull requests and pushes to `main`. Its version
-assessment is advisory, and its release-policy check verifies the reviewed
-`release-plan.json`. GitHub-only changes keep the current addon version.
-Use [release preparation](docs/CURSEFORGE.md#prepare-a-release) for changes to
-the addon or its public distribution.
-
-The owner may dispatch **Release addon (Alpha, Beta or Release)** on `main`
-after a version is prepared. The workflow validates the ZIP, creates the GitHub
-tag and release, and uploads the same ZIP to CurseForge for moderation. See
+To release a prepared version, run **Release addon (Alpha, Beta or Release)**
+manually on `main`, select the type and click **Run workflow** to approve publication. The workflow
+uses the version prepared by the agent, validates, creates the tag and GitHub
+release, and uploads to CurseForge for automatic publication after moderation.
+Alpha and Beta are GitHub prereleases. Release is the stable channel. See
 [publishing setup and recovery](docs/CURSEFORGE.md#publish-and-recover).
+**Validate addon** runs automatically on PRs and main, and
+**Monitor Forever versions** performs compatibility checks.
+Changes visible outside GitHub count toward the addon version and release notes,
+including the installation package and CurseForge display names, notes, links and
+metadata in administration or on the public project page. The
+[repository instructions](AGENTS.md) define the version policy.
+
+PR checks include a blocking **release-policy** check against the agent's
+`release-plan.json` decision, plus an advisory **Addon version assessment** in the Actions
+job summary. Addon and publication changes get a proposal, and packaging changes
+also require ZIP review. To run the assessment locally, use
+`python scripts/version_plan.py --base origin/main`.
+Use `--bump minor` or `--bump major` when reviewing features or breaking changes.
+
+For reviewed release preparation, `scripts/prepare_release.py` can update the TOC,
+prepend supplied release notes and record the semantic decision on a clean
+branch. It supports initial releases and compares against the latest release
+tag for later versions. The script previews changes by default. See the
+[preparation commands](docs/CURSEFORGE.md#prepare-a-release).
 
 ## Forever version monitoring
 
-Once enabled, **Monitor Forever versions** checks the configured CurseForge
-catalog every six hours. A newer, untracked version triggers validation and a
-rebuild of the current addon. The workflow retains a temporary ZIP artifact and
-can open a compatibility-review issue. Manual runs create an issue only when
-`notify` is selected. See [monitor setup and operation](docs/CURSEFORGE.md#forever-catalog-monitoring).
+Once enabled, **Monitor Forever versions** checks CurseForge's configured
+Forever category every six hours. A newer, untracked game version triggers tests,
+a rebuild of the existing addon version and a compatibility-review issue with the
+result. The ZIP is a temporary Actions artifact for compatibility review.
+
+Run the workflow manually on main for a check and select `notify` to enable issue
+creation for that run. See [monitor operation and limitations](docs/CURSEFORGE.md#forever-catalog-monitoring).
 
 ## Rollback
 
-Exit Forever and back up this addon's per-character `FollowGuard.lua`
-SavedVariables file under `WTF`. Replace the `Interface/AddOns/FollowGuard`
-folder with the previous package and restore the saved settings if needed.
-To stop using FollowGuard, disable it in the AddOns menu.
+Exit the game and back up this addon's per-character `FollowGuard.lua`
+SavedVariables file under `WTF`. Replace only `Interface/AddOns/FollowGuard` with
+the previous package, restoring this addon's saved file if needed.
+To stop using the addon, disable it in the AddOns menu.
 
 ## License
 
-Copyright © 2026 Martin Gammelgaard Rasmussen. **[MIT License](LICENSE)**,
-including repository artwork.
+Copyright © 2026 Martin Gammelgård Rasmussen. **[MIT License](LICENSE)**,
+including original repository artwork. World of Warcraft and Blizzard are
+trademarks of their respective owners. FollowGuard is independent of Blizzard Entertainment.
