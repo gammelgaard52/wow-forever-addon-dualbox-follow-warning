@@ -12,12 +12,12 @@ The selection is saved per character and resumes when that member rejoins your p
 
 | Distance | Warning |
 | --- | --- |
-| Below 24 yd | No new warning |
-| 24 to below 28 yd | Orange |
+| Below 23 yd | No new warning |
+| 23 to below 28 yd | Yellow |
 | 28 yd or more | Red |
 | Below 21 yd on return | Clears the warning |
 
-Red steps down to orange below 27 yd. Orange remains visible until below 21 yd. Solo play, raids and instances pause monitoring. A disconnect or unavailable reading clears the current warning, and valid readings resume automatically. The 28 yd threshold uses the documented Follow interaction range. Actual initiation distance on the installed build still needs a live check. [Follow interaction range](https://warcraft.wiki.gg/wiki/CheckInteractDistance)
+Red steps down to yellow below 27 yd. Yellow remains visible until below 21 yd. Solo play, raids and instances pause monitoring. A disconnect or unavailable reading clears the current warning, and valid readings resume automatically. The 28 yd threshold uses the documented Follow interaction range. Actual initiation distance on the installed build still needs a live check. [Follow interaction range](https://warcraft.wiki.gg/wiki/CheckInteractDistance)
 
 ## Move the warning
 
@@ -49,7 +49,7 @@ The tests execute the production Lua with mocked Blizzard APIs. CI checks the AP
 ### In-game acceptance
 
 1. With FollowGuard enabled only for character 1, join character 2 in an outdoor party.
-2. Keep character 2 stationary and move character 1 away. Verify the name and distance, orange near 24 yd and red at 28 yd. Move back within 21 yd and verify that the warning clears.
+2. Keep character 2 stationary and move character 1 away. Verify the name and distance, yellow at 23 yd and red at 28 yd. Move back within 21 yd and verify that the warning clears.
 3. Try initiating `/follow` manually just inside and just outside the documented limit. Repeat the distance test after manually starting and interrupting Follow. Verify that the warning still tracks distance.
 4. Open `/followguard`, drag the preview, close it with the same command, and reload the UI. Verify the saved position and then check `/followguard reset`.
 5. Add a third party member. Select character 2 and type `/followguard watch`. Switch targets and reload the UI. Verify the warning still follows character 2, then use `/followguard clear` and verify the larger-party warning stops.

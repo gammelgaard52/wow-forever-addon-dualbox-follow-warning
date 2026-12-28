@@ -48,7 +48,15 @@ local function newClient(position, savedPartner)
             return {
                 SetPoint = function() end,
                 SetText = function(_, value) self.message = value end,
-                SetTextColor = function(_, _, green) self.color = green == 0.22 and "red" or "orange" end,
+                SetTextColor = function(_, red, green, blue)
+                    assert(red == 1)
+                    if green == 0.22 and blue == 0.22 then
+                        self.color = "red"
+                    else
+                        assert(green == 1 and blue == 0)
+                        self.color = "yellow"
+                    end
+                end,
             }
         end
         return frame
@@ -124,16 +132,16 @@ local client = newClient()
 assert(not client.tick and client.checks == 0)
 client.members = 2
 client:event("GROUP_ROSTER_UPDATE")
-client:distanceTo(23.99)
-client:distanceTo(24, "orange")
-client:distanceTo(23.5, "orange")
-client:distanceTo(27.99, "orange")
+client:distanceTo(22.99)
+client:distanceTo(23, "yellow")
+client:distanceTo(22.5, "yellow")
+client:distanceTo(27.99, "yellow")
 client:distanceTo(28, "red")
 client:distanceTo(27.5, "red")
-client:distanceTo(26.9, "orange")
-client:distanceTo(21, "orange")
+client:distanceTo(26.9, "yellow")
+client:distanceTo(21, "yellow")
 client:distanceTo(20.99)
-client:distanceTo(23)
+client:distanceTo(22)
 
 client:distanceTo(30, "red")
 client.members = 3

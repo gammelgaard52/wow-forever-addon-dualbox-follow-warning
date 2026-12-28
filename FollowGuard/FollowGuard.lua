@@ -42,7 +42,7 @@ warning:SetScript("OnDragStop", savePosition)
 
 local function showWarning(name, yards, red)
     text:SetText(string.format("FollowGuard: %s  -  %.1f yd", name, yards))
-    text:SetTextColor(1, red and 0.22 or 0.62, red and 0.22 or 0.13)
+    text:SetTextColor(1, red and 0.22 or 1, red and 0.22 or 0)
     warning:Show()
 end
 
@@ -94,7 +94,7 @@ local function sample()
     if id ~= member then member, level = id, 0 end
     if distance >= 28 * 28 or (level == 2 and distance >= 27 * 27) then
         level = 2
-    elseif distance >= 24 * 24 or (level > 0 and distance >= 21 * 21) then
+    elseif distance >= 23 * 23 or (level > 0 and distance >= 21 * 21) then
         level = 1
     else
         level = 0
