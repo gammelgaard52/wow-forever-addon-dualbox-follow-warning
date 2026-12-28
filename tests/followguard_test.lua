@@ -41,11 +41,13 @@ local function newClient(position, savedPartner)
             self.x, self.y = x, y
         end
         function frame:GetCenter() return 500 + self.x, 300 + self.y end
-        function frame:CreateTexture()
-            return { SetAllPoints = function() end, SetColorTexture = function() end }
-        end
         function frame:CreateFontString()
             return {
+                GetFontHeight = function(_, calculated)
+                    assert(calculated == false)
+                    return 20
+                end,
+                SetFontHeight = function(_, height) self.fontHeight = height end,
                 SetPoint = function() end,
                 SetText = function(_, value) self.message = value end,
                 SetTextColor = function(_, red, green, blue)
@@ -129,6 +131,7 @@ local function newClient(position, savedPartner)
 end
 
 local client = newClient()
+assert(client.warning.fontHeight == 16)
 assert(not client.tick and client.checks == 0)
 client.members = 2
 client:event("GROUP_ROSTER_UPDATE")

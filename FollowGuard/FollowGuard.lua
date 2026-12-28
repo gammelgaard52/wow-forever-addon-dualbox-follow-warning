@@ -8,10 +8,8 @@ warning:SetMovable(true)
 warning:RegisterForDrag("LeftButton")
 warning:Hide()
 
-local background = warning:CreateTexture(nil, "BACKGROUND")
-background:SetAllPoints()
-background:SetColorTexture(0.06, 0.03, 0.03, 0.9)
 local text = warning:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
+text:SetFontHeight(text:GetFontHeight(false) * 0.8)
 text:SetPoint("CENTER")
 
 local function restorePosition()

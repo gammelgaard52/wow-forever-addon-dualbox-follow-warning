@@ -1,6 +1,6 @@
 # FollowGuard
 
-FollowGuard shows a prominent distance warning for a partner in an outdoor party in World of Warcraft: Forever. It runs on character 1 and reads the game's local party data. Character 2 can use the default client.
+FollowGuard shows a text-only distance warning for a partner in an outdoor party in World of Warcraft: Forever. It runs on character 1 and reads the game's local party data. Character 2 can use the default client.
 
 ## Install and use
 
@@ -32,7 +32,7 @@ The TOC targets WoW Forever 1.60.1, Interface 16001. The installed executable re
 | `GetNumGroupMembers`, `IsInRaid`, `IsInInstance`; `PLAYER_LOGIN`, `PLAYER_ENTERING_WORLD`, `GROUP_ROSTER_UPDATE` | Select outdoor parties and update eligibility. |
 | `UnitDistanceSquared`, `UnitIsConnected`, `UnitGUID`, `UnitName` | Read the watched `party1` to `party4` slot. Use the manually selected target's GUID to register a party member and resolve their current slot. Accept only valid, readable data. Distance is unavailable in instances. [Blizzard unit reference](https://raw.githubusercontent.com/Gethe/wow-ui-source/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitDocumentation.lua) · [Distance restrictions](https://warcraft.wiki.gg/wiki/UnitDistanceSquared) |
 | `issecretvalue`, `hasanysecretvalues`, `C_Timer.NewTicker` and `Cancel` | Skip secret data and poll only while the party is eligible. [Secret values](https://wowaddons.gg/forever-api/FrameScript) · [Timer API](https://wowaddons.gg/forever-api/C_Timer) |
-| `CreateFrame`, `UIParent`, frame/texture/font string methods, `SlashCmdList` and per-character saved variables | Display and reposition an unprotected addon-owned frame. Dragging applies only to the preview. [Frame methods](https://wowaddons.gg/forever-api/SimpleFrameAPI) · [Frame dragging restrictions](https://warcraft.wiki.gg/wiki/API_Frame_StartMoving) |
+| `CreateFrame`, `UIParent`, frame and font string methods, `SlashCmdList` and per-character saved variables | Display and reposition an unprotected addon-owned frame. Dragging applies only to the preview. [Frame methods](https://wowaddons.gg/forever-api/SimpleFrameAPI) · [Font string methods](https://wowaddons.gg/forever-api/SimpleFontStringAPI) · [Frame dragging restrictions](https://warcraft.wiki.gg/wiki/API_Frame_StartMoving) |
 
 FollowGuard only observes distance and renders the warning locally. Follow, movement, targeting and all gameplay inputs stay under manual control. Blizzard prohibits broadcasting input and applying mechanisms that automate or streamline multiboxing. Public API usage and the regression tests do not establish formal Blizzard approval. [Blizzard AddOn Policy](https://us.forums.blizzard.com/en/wow/t/ui-add-on-development-policy/24534) · [WoW multiboxing policy](https://us.forums.blizzard.com/en/wow/t/policy-update-for-input-broadcasting-may-2021/956613/1) · [Blizzard EULA](https://www.blizzard.com/en-gb/legal/08b946df-660a-40e4-a072-1fbde65173b1/blizzard-end-user-license-agreement)
 
