@@ -2,7 +2,7 @@
   "base_tag": null,
   "version": "0.1.0",
   "bump": "initial",
-  "reason": "First testable FollowGuard package with passive range warnings, party member selection and a movable preview.",
-  "content_sha256": "568c3d72a5967b073ed27a8f06b039f7ae2b2523e72d3e90abc4fb3e305f0a66",
-  "publication_sha256": "f594f4a5eb919526d842c898ca800e098ec089752b56e9faa812036ee6c43795"
+  "reason": "First testable FollowGuard package with passive range warnings, party member selection, a movable preview and in-game command help.",
+  "content_sha256": "ebcddba2148c31c7c3ac4746d7120b62750b64f648e88664c09b2aae6585eb06",
+  "publication_sha256": "f2569ba2617adde84fa86726dde74ee717f43b73e6a56e2001669c475918b3c8"
 }
