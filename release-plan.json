@@ -2,7 +2,7 @@
   "base_tag": null,
   "version": "0.1.0",
   "bump": "initial",
-  "reason": "First testable FollowGuard package with text-only range warnings, a five-yard yellow warning margin, party member selection, a movable preview and in-game command help.",
-  "content_sha256": "de0f65947a121689fdd1e7059965d826d3817774935e464bdebc4d0f37c044ac",
-  "publication_sha256": "27473797a3755375b4d7a9317d77802ad8488b8943d2df8ce446683d18ddcc8a"
+  "reason": "First testable FollowGuard package with text-only full-name warnings, a five-yard yellow warning margin, party member selection, a movable preview and in-game command help.",
+  "content_sha256": "8a72ba68c7e7b9f203a77b0f44b0387775afc198d83e8458bc550e9b867be0ba",
+  "publication_sha256": "eb795f0b0e1899cadc3644571990c8a1cf89ed05c3105ed23ec0411b49e80ad2"
 }
